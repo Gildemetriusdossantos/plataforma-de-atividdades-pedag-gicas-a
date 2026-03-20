@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>EduGame Maker | Crie jogos e atividades com IA</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts: Poppins + Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f0f7ff 0%, #e9f0fa 100%);
+      font-family: 'Inter', sans-serif;
+      color: #1a2c3e;
+      padding: 2rem 1.5rem;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      gap: 1rem;
+    }
+    .logo h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2rem;
+      background: linear-gradient(135deg, #1E6F5C, #289672);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+    .logo p {
+      font-size: 0.85rem;
+      color: #2c5a6e;
+      font-weight: 500;
+    }
+    .badge-ia {
+      background: white;
+      border-radius: 60px;
+      padding: 0.5rem 1.2rem;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.03);
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid #cbe4fe;
+    }
+    .badge-ia i {
+      color: #2c9b77;
+      margin-right: 6px;
+    }
+
+    /* cards de ferramentas principais */
+    .tools-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .tool-card {
+      background: white;
+      border-radius: 2rem;
+      padding: 1.2rem 1.5rem;
+      flex: 1;
+      min-width: 200px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.02), 0 6px 6px rgba(0, 0, 0, 0.03);
+      transition: all 0.2s ease;
+      border: 1px solid rgba(46, 125, 102, 0.2);
+      cursor: pointer;
+    }
+    .tool-card.active {
+      border-left: 6px solid #1E6F5C;
+      background: #fefefe;
+      box-shadow: 0 12px 24px rgba(30,111,92,0.12);
+    }
+    .tool-card i {
+      font-size: 2rem;
+      color: #289672;
+      margin-bottom: 0.6rem;
+    }
+    .tool-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+    .tool-card p {
+      font-size: 0.8rem;
+      color: #4a627a;
+    }
+
+    /* área principal */
+    .main-panel {
+      background: white;
+      border-radius: 2rem;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+      overflow: hidden;
+      padding: 1.8rem 2rem;
+      margin-bottom: 2rem;
+      transition: 0.2s;
+    }
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-left: 5px solid #1E6F5C;
+      padding-left: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.4rem;
+      color: #1f3b4a;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: 1rem;
+      border: 1px solid #cbdde9;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #289672;
+      box-shadow: 0 0 0 3px rgba(40,150,114,0.2);
+    }
+    button {
+      background: #1E6F5C;
+      border: none;
+      color: white;
+      font-weight: 600;
+      padding: 0.7rem 1.5rem;
+      border-radius: 2rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    button:hover {
+      background: #0f5a49;
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #1E6F5C;
+      color: #1E6F5C;
+    }
+    .btn-outline:hover {
+      background: #e9f3ef;
+    }
+    .result-area {
+      margin-top: 2rem;
+      background: #f9fdfb;
+      border-radius: 1.5rem;
+      padding: 1.2rem;
+      border: 1px solid #cee6dd;
+    }
+    .preview-box {
+      background: #ffffff;
+      border-radius: 1.2rem;
+      padding: 1rem;
+      max-height: 350px;
+      overflow-y: auto;
+      font-size: 0.9rem;
+    }
+    .flex-btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+    .ia-suggest {
+      background: #eef7f2;
+      border-radius: 1rem;
+      padding: 0.8rem;
+      margin-top: 0.6rem;
+      font-size: 0.85rem;
+      border-left: 3px solid #289672;
+    }
+    hr {
+      margin: 1rem 0;
+    }
+    .game-question {
+      background: #fef9e6;
+      padding: 0.8rem;
+      margin-bottom: 0.8rem;
+      border-radius: 1rem;
+    }
+    @media (max-width: 720px) {
+      body { padding: 1rem; }
+      .main-panel { padding: 1.2rem; }
+    }
+    footer {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #5e7e8f;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="logo">
+      <h1><i class="fas fa-gamepad" style="color:#289672;"></i> EduGame Maker</h1>
+      <p>Crie jogos, avaliações e atividades com inteligência artificial</p>
+    </div>
+    <div class="badge-ia"><i class="fas fa-microchip"></i> IA Generativa integrada</div>
+  </div>
+
+  <!-- abas / funcionalidades principais -->
+  <div class="tools-grid">
+    <div class="tool-card" data-mode="game">
+      <i class="fas fa-dice-d6"></i>
+      <h3>Jogos educativos</h3>
+      <p>Quiz, cruzadinhas, caça-palavras com IA</p>
+    </div>
+    <div class="tool-card" data-mode="assessment">
+      <i class="fas fa-file-alt"></i>
+      <h3>Avaliações</h3>
+      <p>Múltipla escolha, V/F, atividades para imprimir</p>
+    </div>
+    <div class="tool-card" data-mode="ia_tools">
+      <i class="fas fa-robot"></i>
+      <h3>Ferramentas IA</h3>
+      <p>Gerador perguntas, verificador, analisador</p>
+    </div>
+  </div>
+
+  <!-- PAINEL DINÂMICO -->
+  <div class="main-panel" id="dynamicPanel">
+    <!-- conteúdo será preenchido via JS -->
+    <div style="text-align:center; padding:2rem;">Carregando ferramentas...</div>
+  </div>
+
+  <footer>
+    <i class="fas fa-chalkboard-teacher"></i> EduGame Maker — Personalize temas, compartilhe, exporte. Gere jogos, avaliações e análises com IA.
+  </footer>
+</div>
+
+<script>
+  // ======================== SIMULAÇÃO DE IA (criativa, mas funcional) ========================
+  // Geração de perguntas com base no conteúdo (simula IA)
+  function gerarPerguntasIA(conteudo, tipo = "quiz") {
+    if (!conteudo || conteudo.trim() === "") return ["IA: Por favor, insira um conteúdo (ex: 'Revolução Francesa') para gerar perguntas.", "IA: Adicione um tópico para sugestões automáticas."];
+    const base = conteudo.toLowerCase();
+    let questoes = [];
+    if (base.includes("matemática") || base.includes("matematica") || base.includes("soma")) {
+      questoes = ["1. Qual é o resultado de 15 + 27? (A) 42 (B) 40 (C) 38", "2. Se um triângulo tem base 10cm e altura 5cm, qual é a área? (A) 25cm² (B) 30cm² (C) 20cm²"];
+    } else if (base.includes("português") || base.includes("portugues") || base.includes("gramática")) {
+      questoes = ["1. 'Ontem, nós _______ ao cinema.' Qual verbo completa? (A) fomos (B) íamos (C) fôramos", "2. O que é um substantivo abstrato? (A) Ação/qualidade (B) Objeto físico (C) Lugar"];
+    } else if (base.includes("história") || base.includes("historia")) {
+      questoes = ["1. Em que ano começou a Revolução Francesa? (A) 1789 (B) 1776 (C) 1802", "2. Quem foi o líder da independência do Brasil? (A) Dom Pedro I (B) Tiradentes (C) Getúlio Vargas"];
+    } else {
+      questoes = [`1. Sobre "${conteudo}": qual conceito principal você destacaria? (A) Definição central (B) Aplicação prática (C) Contexto histórico`, `2. Qual a importância de "${conteudo}" no aprendizado? (A) Alta relevância (B) Média relevância (C) Baixa`];
+    }
+    if (tipo === "v_f") {
+      return [`Afirmativa: "${conteudo}" é um tema essencial na educação. (Verdadeiro ou Falso)`, `A IA recomenda estudar ${conteudo} semanalmente. (V ou F)`];
+    }
+    return questoes;
+  }
+
+  // Verificador de respostas (simula IA que dá feedback)
+  function verificarRespostasIA(questao, respostaAluno) {
+    // Simples simulação baseada em palavras-chave
+    const respLower = respostaAluno.toLowerCase();
+    if (respLower.includes("42") || respLower.includes("25cm") || respLower.includes("fomos") || respLower.includes("abstrato") || respLower.includes("1789") || respLower.includes("dom pedro")) {
+      return "✅ Correto! Excelente resposta. Continue assim!";
+    } else if (respLower.length > 2) {
+      return "📘 Quase lá! Reveja o conteúdo e tente novamente. Dica: consulte os materiais de apoio.";
+    } else {
+      return "🤖 IA: Sua resposta foi muito curta. Tente escrever um pouco mais ou revisar a pergunta.";
+    }
+  }
+
+  // Analisador de desempenho (gera relatório simulado com base em notas hipotéticas)
+  function analisarDesempenho(nomeAluno = "Aluno") {
+    const acertos = Math.floor(Math.random() * (90 - 50 + 1) + 50);
+    const total = 100;
+    const desempenho = acertos >= 70 ? "Bom desempenho! Acima da média." : (acertos >= 50 ? "Desempenho regular, pode melhorar com revisões." : "Abaixo da média, recomenda-se reforço.");
+    return `📊 Relatório de Desempenho - ${nomeAluno}\nNota simulada: ${acertos}/${total} (${Math.round(acertos/total*100)}%)\n${desempenho}\n📌 Sugestão IA: Focar nos tópicos com mais erros e praticar com jogos educativos.`;
+  }
+
+  // Gerar Quiz interativo (jogo educativo)
+  function gerarJogoQuiz(perguntasCustomizadas, tema) {
+    let html = `<div><strong>🎮 QUIZ EDUCATIVO - ${tema || "Personalizado"}</strong><br><small>Clique nas alternativas para testar conhecimento (feedback IA)</small></div>`;
+    perguntasCustomizadas.forEach((p, idx) => {
+      html += `<div class="game-question" data-qidx="${idx}">
+        <div><strong>${p.texto}</strong></div>
+        <div style="margin: 8px 0 0 12px;">`;
+      p.opcoes.forEach((op, oidx) => {
+        html += `<label style="display:block; margin:5px 0;"><input type="radio" name="q${idx}" value="${op}"> ${op}</label>`;
+      });
+      html += `<button class="btn-verificar-q" data-idx="${idx}" style="margin-top:6px; padding:4px 12px; font-size:0.8rem;">Verificar resposta <i class="fas fa-magic"></i></button>
+        <div class="feedback-ia-${idx}" style="margin-top:6px; font-size:0.8rem; color:#2c5a6e;"></div></div></div>`;
+    });
+    html += `<div class="flex-btns"><button id="finalizarQuizBtn" class="btn-outline">Finalizar e ver análise <i class="fas fa-chart-line"></i></button></div>`;
+    return html;
+  }
+
+  // Estado atual do painel
+  let currentMode = "game";
+  let lastGameQuestions = [];
+
+  function renderPanel() {
+    const panel = document.getElementById("dynamicPanel");
+    if (currentMode === "game") {
+      panel.innerHTML = `
+        <div class="section-title"><i class="fas fa-dragon"></i> Criar Jogo Educativo</div>
+        <div class="form-group">
+          <label>Tipo de jogo:</label>
+          <select id="gameTypeSelect">
+            <option value="quiz">📋 Quiz (múltipla escolha)</option>
+            <option value="crossword">🧩 Cruzadinha (simulada)</option>
+            <option value="wordsearch">🔎 Caça-palavras (demo)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Conteúdo / Tema:</label>
+          <input type="text" id="gameTopic" placeholder="Ex: Frações matemática, Revolução Industrial, Animais vertebrados" value="Matemática básica">
+        </div>
+        <div class="form-group">
+          <label>Suas perguntas e respostas (opcional, uma por linha. Formato: Pergunta? | Opção1,Opção2,Opção3,RespostaCorreta)</label>
+          <textarea rows="3" id="customQuestions" placeholder="Ex: Quanto é 2+2? | 3,4,5,4&#10;Qual a capital do Brasil? | São Paulo,Rio,Brasília,Brasília"></textarea>
+          <div class="ia-suggest"><i class="fas fa-lightbulb"></i> <strong>IA ativa:</strong> Se não preencher, a IA gerará perguntas baseadas no tema.</div>
+        </div>
+        <button id="generateGameBtn"><i class="fas fa-play"></i> Gerar Jogo com IA</button>
+        <div id="gameResult" class="result-area" style="display:none;"></div>
+      `;
+      document.getElementById("generateGameBtn")?.addEventListener("click", () => gerarJogoHandler());
+    } 
+    else if (currentMode === "assessment") {
+      panel.innerHTML = `
+        <div class="section-title"><i class="fas fa-clipboard-list"></i> Avaliações e Atividades para Imprimir</div>
+        <div class="form-group">
+          <label>Formato da avaliação:</label>
+          <select id="assessmentType">
+            <option value="multipla">Múltipla escolha</option>
+            <option value="vf">Verdadeiro ou Falso</option>
+            <option value="dissertativa">Atividade dissertativa</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Conteúdo / Matéria:</label>
+          <input type="text" id="assessmentTopic" placeholder="Ex: Ecologia, Geometria, Literatura" value="Ciências - Ecossistemas">
+        </div>
+        <div class="form-group">
+          <label>Número de questões sugeridas por IA:</label>
+          <input type="number" id="numQuestions" min="1" max="5" value="3">
+        </div>
+        <button id="generateAssessmentBtn"><i class="fas fa-file-pdf"></i> Gerar Avaliação com IA</button>
+        <div id="assessmentResult" class="result-area" style="display:none;"></div>
+        <div class="flex-btns" id="printAssessBtnArea" style="display:none;"><button id="printAssessmentBtn"><i class="fas fa-print"></i> Imprimir / Salvar como PDF</button></div>
+      `;
+      document.getElementById("generateAssessmentBtn")?.addEventListener("click", () => gerarAvaliacaoHandler());
+    }
+    else if (currentMode === "ia_tools") {
+      panel.innerHTML = `
+        <div class="section-title"><i class="fas fa-brain"></i> Ferramentas de IA Educacional</div>
+        <div style="display:flex; flex-wrap:wrap; gap:1rem; margin-bottom:1rem;">
+          <button id="toolGeradorPerguntas" class="btn-outline"><i class="fas fa-question-circle"></i> Gerador de Perguntas</button>
+          <button id="toolVerificadorRespostas" class="btn-outline"><i class="fas fa-check-double"></i> Verificador de Respostas</button>
+          <button id="toolAnalisadorDesempenho" class="btn-outline"><i class="fas fa-chart-simple"></i> Analisador de Desempenho</button>
+        </div>
+        <div id="iaToolsOutput" class="result-area" style="background:#fafaf5;"></div>
+      `;
+      document.getElementById("toolGeradorPerguntas")?.addEventListener("click", () => {
+        const topico = prompt("Digite o conteúdo para gerar perguntas (ex: 'Sistema Solar'):", "Sistema Solar");
+        if(topico) {
+          const perguntas = gerarPerguntasIA(topico, "quiz");
+          document.getElementById("iaToolsOutput").innerHTML = `<strong>🤖 IA - Perguntas geradas:</strong><br>${perguntas.map(p => `📌 ${p}`).join('<br>')}<br><small>Use essas perguntas nos seus jogos/avaliações.</small>`;
+        } else { document.getElementById("iaToolsOutput").innerHTML = "<i class='fas fa-info-circle'></i> Insira um tópico para gerar perguntas."; }
+      });
+      document.getElementById("toolVerificadorRespostas")?.addEventListener("click", () => {
+        const questao = prompt("Digite a questão:", "Quanto é 7 x 8?");
+        const respostaAluno = prompt("Digite a resposta do aluno:", "56");
+        if(questao && respostaAluno) {
+          const feedback = verificarRespostasIA(questao, respostaAluno);
+          document.getElementById("iaToolsOutput").innerHTML = `<strong>🔍 Verificador IA:</strong><br>Questão: ${questao}<br>Resposta: ${respostaAluno}<br>Feedback: ${feedback}`;
+        }
+      });
+      document.getElementById("toolAnalisadorDesempenho")?.addEventListener("click", () => {
+        const nome = prompt("Nome do aluno (opcional):", "Turma A");
+        const relatorio = analisarDesempenho(nome || "Aluno");
+        document.getElementById("iaToolsOutput").innerHTML = `<strong>📈 Análise de Desempenho (IA)</strong><br><pre style="white-space:pre-wrap;">${relatorio}</pre><button id="exportRelatorioBtn" class="btn-outline" style="margin-top:8px;">Copiar relatório</button>`;
+        document.getElementById("exportRelatorioBtn")?.addEventListener("click", () => {
+          navigator.clipboard.writeText(relatorio);
+          alert("Relatório copiado!");
+        });
+      });
+    }
+  }
+
+  // Lógica para gerar jogo (quiz, cruzadinha demo, caça-palavras demo)
+  function gerarJogoHandler() {
+    const gameType = document.getElementById("gameTypeSelect").value;
+    const topic = document.getElementById("gameTopic").value || "conhecimentos gerais";
+    const customRaw = document.getElementById("customQuestions").value;
+    let perguntasConstruidas = [];
+    
+    if (customRaw.trim() !== "") {
+      const linhas = customRaw.split("\n");
+      for(let linha of linhas) {
+        if(linha.includes("|")) {
+          let [pergunta, opts] = linha.split("|");
+          let opcoes = opts.split(",").map(o => o.trim());
+          if(opcoes.length >= 2) {
+            perguntasConstruidas.push({ texto: pergunta.trim(), opcoes: opcoes, correta: opcoes[opcoes.length-1] });
+          }
+        }
+      }
+    }
+    if(perguntasConstruidas.length === 0) {
+      let questoesGeradas = gerarPerguntasIA(topic, "quiz");
+      for(let i=0; i<Math.min(questoesGeradas.length,3); i++) {
+        let txt = questoesGeradas[i];
+        let opcoes = ["Alternativa A", "Alternativa B", "Alternativa C"];
+        if(txt.includes("(A)")) {
+          let aMatch = txt.match(/\(A\) (.*?)\(B\)/);
+          let bMatch = txt.match(/\(B\) (.*?)\(C\)/);
+          let cMatch = txt.match(/\(C\) (.*)/);
+          if(aMatch && bMatch && cMatch) {
+            opcoes = [aMatch[1].trim(), bMatch[1].trim(), cMatch[1].trim()];
+          }
+        } else {
+          opcoes = [`Opção 1: ${topic}`, `Opção 2: Revisão`, `Opção 3: Aprofundar`];
+        }
+        perguntasConstruidas.push({ texto: txt.split("?")[0]+"?", opcoes: opcoes, correta: opcoes[0] });
+      }
+    }
+    lastGameQuestions = perguntasConstruidas;
+    const resultDiv = document.getElementById("gameResult");
+    if(gameType === "quiz") {
+      resultDiv.style.display = "block";
+      resultDiv.innerHTML = gerarJogoQuiz(perguntasConstruidas, topic);
+      // adicionar eventos dos botões de verificar
+      document.querySelectorAll(".btn-verificar-q").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          const idx = btn.getAttribute("data-idx");
+          const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+          const feedbackDiv = document.querySelector(`.feedback-ia-${idx}`);
+          if(selected) {
+            const resposta = selected.value;
+            const perguntaAtual = perguntasConstruidas[idx]?.texto || "Questão";
+            const feedback = verificarRespostasIA(perguntaAtual, resposta);
+            feedbackDiv.innerHTML = `<i class="fas fa-comment-dots"></i> ${feedback}`;
+          } else {
+            feedbackDiv.innerHTML = "⚠️ Selecione uma alternativa para receber feedback da IA.";
+          }
+        });
+      });
+      const finalizar = document.getElementById("finalizarQuizBtn");
+      if(finalizar) finalizar.onclick = () => {
+        let acertos = 0; let total = perguntasConstruidas.length;
+        alert(`Análise rápida IA: Você respondeu ${acertos}/${total} de forma verificada. Use o verificador individual para cada questão. ${analisarDesempenho("Aluno do Quiz")}`);
+      };
+    } else if(gameType === "crossword") {
+      resultDiv.style.display = "block";
+      resultDiv.innerHTML = `<div><strong>🧩 Cruzadinha gerada com IA sobre ${topic}</strong><br><i>Simulação interativa (para impressão)</i><br><pre style="background:#f1f9f4; padding:1rem;">Horizontais: 1. Ferramenta de ensino (7 letras) → JOGOEDU\nVerticais: 2. Aprendizado lúdico (5 letras) → JOGOS\n[Use IA para personalizar palavras]</pre><button id="exportCrossword" class="btn-outline">Copiar para imprimir</button></div>`;
+      document.getElementById("exportCrossword")?.addEventListener("click",()=>{alert("Cruzadinha copiada (simulação). Em versão real, exportaria PDF.");});
+    } else if(gameType === "wordsearch") {
+      resultDiv.style.display = "block";
+      resultDiv.innerHTML = `<div><strong>🔎 Caça-palavras - Tema: ${topic}</strong><br><div style="font-family:monospace; background:#fff8e7; padding:1rem;">E D U C A C A O\nG A M E F I C A\nA P R E N D E R\nI A T O O L S\nPalavras: EDUCACAO, GAME, APRENDER, IA</div><button id="printWordsearch" class="btn-outline">Imprimir Atividade</button></div>`;
+      document.getElementById("printWordsearch")?.addEventListener("click",()=>{window.print();});
+    }
+  }
+
+  function gerarAvaliacaoHandler() {
+    const tipo = document.getElementById("assessmentType").value;
+    const topic = document.getElementById("assessmentTopic").value;
+    const num = parseInt(document.getElementById("numQuestions").value) || 3;
+    let questoes = [];
+    if(tipo === "multipla") {
+      let geradas = gerarPerguntasIA(topic, "quiz");
+      for(let i=0; i<Math.min(num, geradas.length); i++) {
+        questoes.push(`<div style="margin-bottom:15px;"><strong>${i+1}. ${geradas[i]}</strong><br><span style="margin-left:20px;">( ) A &nbsp;&nbsp;( ) B &nbsp;&nbsp;( ) C</span></div>`);
+      }
+    } else if(tipo === "vf") {
+      let vfGeradas = gerarPerguntasIA(topic, "v_f");
+      for(let i=0; i<Math.min(num, vfGeradas.length); i++) {
+        questoes.push(`<div><strong>${i+1}. ${vfGeradas[i]}</strong><br> ( ) Verdadeiro &nbsp;&nbsp;( ) Falso</div>`);
+      }
+    } else {
+      for(let i=0; i<num; i++) {
+        questoes.push(`<div><strong>${i+1}. Disserte sobre "${topic}":</strong><br><textarea rows="2" style="width:100%; margin-top:4px;" placeholder="Resposta do aluno..."></textarea></div>`);
+      }
+    }
+    const resultDiv = document.getElementById("assessmentResult");
+    const printArea = document.getElementById("printAssessBtnArea");
+    resultDiv.style.display = "block";
+    printArea.style.display = "flex";
+    resultDiv.innerHTML = `<div><i class="fas fa-edit"></i> <strong>Avaliação gerada por IA - ${topic}</strong><br><hr>${questoes.join("<hr>")}<br><small>Data: ${new Date().toLocaleDateString()} | EduGame Maker</small></div>`;
+    document.getElementById("printAssessmentBtn").onclick = () => {
+      const conteudo = resultDiv.innerHTML;
+      const win = window.open('', '_blank');
+      win.document.write(`<html><head><title>Avaliação EduGame</title><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"><style>body{font-family:sans-serif;padding:2rem;}</style></head><body>${conteudo}</body></html>`);
+      win.document.close();
+      win.print();
+    };
+  }
+
+  // alternância entre os cards
+  document.querySelectorAll(".tool-card").forEach(card => {
+    card.addEventListener("click", (e) => {
+      document.querySelectorAll(".tool-card").forEach(c => c.classList.remove("active"));
+      card.classList.add("active");
+      const mode = card.getAttribute("data-mode");
+      if(mode === "game") currentMode = "game";
+      else if(mode === "assessment") currentMode = "assessment";
+      else if(mode === "ia_tools") currentMode = "ia_tools";
+      renderPanel();
+    });
+  });
+  
+  // inicialização padrão
+  currentMode = "game";
+  renderPanel();
+  document.querySelector(".tool-card[data-mode='game']").classList.add("active");
+</script>
+</body>
+</html>
